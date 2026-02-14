@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Ramadan Kareem</title>
+
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  margin-top:40px;
+}
+
+.name{
+  font-size:45px;
+  background:linear-gradient(45deg,red,orange,yellow,green,blue,purple);
+  -webkit-background-clip:text;
+  color:transparent;
+  font-weight:bold;
+}
+
+.msg{
+  font-size:28px;
+  background:#a8f0a1;
+  color:black;
+  display:inline-block;
+  padding:12px 25px;
+  border-radius:25px;
+  margin-top:15px;
+}
+
+#countdown{
+  font-size:24px;
+  margin-top:20px;
+  color:#00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="name">Ahmad el hawli</div>
+
+<div class="msg">متمنا لكم رمضان مبارك 🌙</div>
+
+<div id="countdown"></div>
+
+<script>
+var ramadan = new Date("February 18, 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+var diff = ramadan - now;
+
+var d = Math.floor(diff/(1000*60*60*24));
+var h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+var m = Math.floor((diff%(1000*60*60))/(1000*60));
+var s = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+d+" أيام , "+h+" ساعات , "+m+" دقائق , "+s+" ثواني";
+
+},1000);
+</script>
+
+</body>
+</html>
